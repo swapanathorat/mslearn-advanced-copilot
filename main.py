@@ -35,7 +35,33 @@ def countries():
 def monthly_average(country: str, city: str, month: str):
     return data[country][city][month]
 
+@app.get('/countries/{country}/cities')
+def get_cities(country: str) -> list[str]:
+    """
+    Retrieve the list of cities for a given country/region.
+
+    Parameters:
+    country (str): The name of the country/region.
+
+    Returns:
+    list[str]: A list of city names available for the specified country.
+
+    Edge Cases:
+    - If the country does not exist, returns an empty list.
+    - Handles case sensitivity by matching the exact key.
+
+    Raises:
+    - None. Returns an empty list for missing countries to avoid exceptions.
+    """
+    # Check if the country exists in the data
+    if country in data:
+        return list(data[country].keys())
+    # Country not found, return empty list
+    return []
+
+
 # Generate the OpenAPI schema:
 openapi_schema = app.openapi()
 with open(join(wellknown_path, "openapi.json"), "w") as f:
     json.dump(openapi_schema, f)
+
